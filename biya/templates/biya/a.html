@@ -1,0 +1,23 @@
+
+{% load static %}
+<html>
+
+    <head>
+        <title>خانه</title>
+        <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
+    </head>
+    <body>
+        <h2><a href="{% url 'biya:list' %}">لبیک یا خامنه ای</a></h2>
+<div class="container">
+        <h1 align="center"> (ع)گردان رزمی امام حسین</h1>
+        {% for article in aiia %}
+        <h2>
+            <a href="{% url 'biya:rtr' slug=article.slug %}">{{article.title}}</a>
+
+        </h2>
+        <p>{{article.Sniped}}</p>
+        <p>{{article.date}}</p>
+        {% endfor %}
+</div>
+    </body>
+</html>
